@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PETZ — Virtual Pet Simulator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- STARS CANVAS -->
+  <canvas class="stars" id="stars"></canvas>
+
+  <!-- MAIN MENU -->
+  <div id="mainMenu">
+    <div class="logo">P<span>E</span>TZ</div>
+    <div class="tagline">// virtual companion v2.0 //</div>
+    <button class="menu-btn" id="startBtn">▶ NEW GAME</button>
+    <button class="menu-btn" style="border-color:#555577;color:#555577;cursor:default;">◈ LOAD GAME</button>
+  </div>
+
+  <!-- PET SELECTION -->
+  <div id="petSelect" class="hidden">
+    <div class="section-title">— CHOOSE YOUR PET —</div>
+    <div class="pet-grid">
+      <div class="pet-card" data-pet="cat" data-emoji="🐱">
+        <span class="pet-emoji">🐱</span>
+        <div class="pet-name">WHISKERS</div>
+        <div class="pet-type">Cat / Curious</div>
+      </div>
+      <div class="pet-card" data-pet="dragon" data-emoji="🐲">
+        <span class="pet-emoji">🐲</span>
+        <div class="pet-name">DRACO</div>
+        <div class="pet-type">Dragon / Bold</div>
+      </div>
+      <div class="pet-card" data-pet="alien" data-emoji="👾">
+        <span class="pet-emoji">👾</span>
+        <div class="pet-name">ZORP</div>
+        <div class="pet-type">Alien / Weird</div>
+      </div>
+    </div>
+    <button class="menu-btn" id="confirmPetBtn" disabled>▶ CONFIRM</button>
+    <button class="menu-btn" style="border-color:var(--dim);color:var(--dim);margin-top:0.5rem" id="backBtn">← BACK</button>
+  </div>
+
+  <!-- GAME UI -->
+  <div id="gameUI">
+    <div class="game-header">
+      <div class="game-title">PETZ // COMPANION SIM</div>
+      <div class="day-counter">DAY <span id="dayCount">1</span></div>
+      <button class="pause-btn" id="pauseBtn">⏸ PAUSE</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-bar">
+        <div class="stat-label"><span>❤ HEALTH</span><span id="healthVal">100</span></div>
+        <div class="bar-track"><div class="bar-fill" id="healthBar" style="width:100%;background:#ff6b6b"></div></div>
+      </div>
+      <div class="stat-bar">
+        <div class="stat-label"><span>🍗 HUNGER</span><span id="hungerVal">100</span></div>
+        <div class="bar-track"><div class="bar-fill" id="hungerBar" style="width:100%;background:#ff9f43"></div></div>
+      </div>
+      <div class="stat-bar">
+        <div class="stat-label"><span>⚡ ENERGY</span><span id="energyVal">100</span></div>
+        <div class="bar-track"><div class="bar-fill" id="energyBar" style="width:100%;background:#a29bfe"></div></div>
+      </div>
+      <div class="stat-bar">
+        <div class="stat-label"><span>😊 MOOD</span><span id="happyVal">100</span></div>
+        <div class="bar-track"><div class="bar-fill" id="happyBar" style="width:100%;background:#00ffcc"></div></div>
+      </div>
+    </div>
+
+    <div class="canvas-wrapper" data-state="HAPPY" id="canvasWrapper">
+      <canvas id="gameCanvas"></canvas>
+    </div>
+
+    <div class="actions">
+      <button class="action-btn btn-feed" id="feedBtn">
+        <span class="btn-icon">🍗</span>FEED
+      </button>
+      <button class="action-btn btn-play" id="playBtn">
+        <span class="btn-icon">🎮</span>PLAY
+      </button>
+      <button class="action-btn btn-sleep" id="sleepBtn">
+        <span class="btn-icon">😴</span>SLEEP
+      </button>
+      <button class="action-btn btn-heal" id="healBtn">
+        <span class="btn-icon">💊</span>HEAL
+      </button>
+    </div>
+
+    <div class="log-box" id="logBox"><span>Your pet is ready to play!</span></div>
+  </div>
+
+  <!-- PAUSE OVERLAY -->
+  <div class="overlay hidden" id="pauseScreen">
+    <h2 style="color:var(--accent3);text-shadow:var(--glow-yellow)">PAUSED</h2>
+    <p>Press ESC or click to resume</p>
+    <button class="menu-btn" id="resumeBtn">▶ RESUME</button>
+  </div>
+
+  <!-- GAME OVER OVERLAY -->
+  <div class="overlay hidden" id="gameOver">
+    <h2 style="color:var(--accent2);text-shadow:var(--glow-red)">GAME OVER</h2>
+    <p id="goMsg">Your pet has passed away...</p>
+    <p style="color:var(--dim);font-size:1rem;">DAYS SURVIVED: <span id="finalDays" style="color:var(--accent3)">0</span></p>
+    <button class="menu-btn" onclick="location.reload()">↺ TRY AGAIN</button>
+  </div>
+
+  <!--
+    Script load order matters:
+      1. fsm.js     — FSM class definition (no dependencies)
+      2. player.js  — pet object + FSM states + draw helpers (needs FSM)
+      3. enemy.js   — auto-decay loop (needs pet, fsm, game state)
+      4. main.js    — canvas, DOM, input, game loop (needs everything above)
+  -->
+  <script src="js/fsm.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/enemy.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
